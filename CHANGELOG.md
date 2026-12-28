@@ -2,5 +2,9 @@
 
 ## 0.1.0
 
-- First version: online crews and rescues in Splatoon Raiders on community servers, with an Infinity account or an account
-  of the server (gamertag and PIN).
+- First version: Splatoon Raiders online with friends on community servers, with an Infinity account or an account of
+  the server (gamertag and PIN).
+- Crew rooms: create one, join a friend's, or find one by keyword. A room goes on under the member who stays when its
+  host leaves, and takes recruits again once reopened.
+- A call for help is matched only with players who answer it. Answering ("Go Help") is not tested yet: the game offers
+  it later in its story than our test saves reached.
