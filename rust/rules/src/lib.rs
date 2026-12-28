@@ -53,6 +53,13 @@ impl GameRules for Rules {
         players < CREW && wanted.0.iter().all(|(name, value)| is_any(value) || room.get(name).is_none_or(|has| has == value))
     }
 
+    /// A call for help (`is_rescued_player` 1) meets players who answer one, never another call: two callers put
+    /// together have nobody helping (2026-12-28, both copies calling were matched).
+    fn search_meets(&self, mode: &str, seated: &[Fields], search: &Fields) -> bool {
+        let calls = |player: &Fields| player.get("is_rescued_player") == Some(&Value::Int(1));
+        config(mode) != RESCUE || !calls(search) || !seated.iter().any(calls)
+    }
+
     /// `cp`: whether it can be joined.
     fn room_open(&self, _mode: &str, meta: &Fields) -> bool {
         meta.get("cp") != Some(&Value::Bool(false))

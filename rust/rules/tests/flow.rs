@@ -7,6 +7,7 @@ use std::sync::Arc;
 
 use lobby::testkit::*;
 use lobby::value::{Fields, Value};
+use lobby::wire::Msg;
 use lobby::{CoreConfig, Policy};
 use raidersmp_rules::{Rules, PRODUCT, RESCUE, ROOM, SEARCH};
 
@@ -67,6 +68,28 @@ fn a_room_takes_recruits_again_after_its_host_left() {
     let reopened = Fields::new().with("ebf", Value::Bool(false)).with("ip", Value::Bool(true)).with("cp", Value::Bool(true));
     write(&w, &bea, "docs/__gs/m", reopened, None);
     join_room(&w, &sign_in(&w, &dev_ticket("Cleo")), &room).expect("a recruit joins the reopened room");
+}
+
+fn call_for_help(w: &World, p: &mut Player, calls: bool) {
+    let attributes = of_version(1).with("is_rescued_player", Value::Int(calls as i64));
+    let player = Msg::new().bytes(1, "tenants/current/users/current").msg(2, &attributes.encode());
+    search_with(w, p, RESCUE, &player).unwrap();
+}
+
+/// Two calls for help never meet; one who answers joins a caller (2026-12-28: both copies called and were matched).
+#[test]
+fn a_call_for_help_meets_a_helper_and_never_another_call() {
+    let w = world(Policy { min_start: 2, gather_secs: 0.0, ..Policy::default() });
+    let (mut ann, mut bea, mut cleo) = (sign_in(&w, &dev_ticket("Ann")), sign_in(&w, &dev_ticket("Bea")), sign_in(&w, &dev_ticket("Cleo")));
+    call_for_help(&w, &mut ann, true);
+    call_for_help(&w, &mut bea, true);
+    w.advance(1.0);
+    assert!(assignment(&mut ann).is_none() && assignment(&mut bea).is_none(), "two callers wait for helpers");
+    call_for_help(&w, &mut cleo, false);
+    w.advance(1.0);
+    let (_, members) = assignment(&mut cleo).expect("the helper joins a caller");
+    assert_eq!(members.len(), 2);
+    assert!(members.contains(&ann.user) != members.contains(&bea.user), "{members:?}");
 }
 
 #[test]

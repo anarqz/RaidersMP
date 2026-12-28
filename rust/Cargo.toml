@@ -11,9 +11,9 @@ license = "AGPL-3.0-or-later"
 
 [workspace.dependencies]
 # The same `rev` as in ../npln/rust/Cargo.toml, all 40 characters, or there are two of each, which don't fit together.
-product = { git = "https://github.com/anarqz/npln-protocol", rev = "2674468371b6d645fbe7114737faeef50579f888" }
-lobby = { git = "https://github.com/anarqz/npln-protocol", rev = "2674468371b6d645fbe7114737faeef50579f888" }
-ticket = { git = "https://github.com/anarqz/npln-protocol", rev = "2674468371b6d645fbe7114737faeef50579f888" }
+product = { git = "https://github.com/anarqz/npln-protocol", rev = "2480d6770c5797ac85ea3dc64f2929194b22e25d" }
+lobby = { git = "https://github.com/anarqz/npln-protocol", rev = "2480d6770c5797ac85ea3dc64f2929194b22e25d" }
+ticket = { git = "https://github.com/anarqz/npln-protocol", rev = "2480d6770c5797ac85ea3dc64f2929194b22e25d" }
 npln-server = { path = "../npln/rust/server" }
 seat = { path = "../npln/rust/seat" }
 tokio = { version = "1", features = ["rt-multi-thread", "macros"] }
