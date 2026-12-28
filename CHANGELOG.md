@@ -8,3 +8,5 @@
   host leaves, and takes recruits again once reopened.
 - A call for help is matched only with players who answer it. Answering ("Go Help") is not tested yet: the game offers
   it later in its story than our test saves reached.
+- The server comes with the release: `raidersmp-server-0.1.0.zip` holds `server` for Linux (static, any distribution) and
+  `server.exe` for Windows.
