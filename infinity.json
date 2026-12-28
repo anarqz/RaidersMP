@@ -9,12 +9,38 @@
     "Elie-0066/SPR-Recomp-Project"
   ],
   "repo": "anarqz/SPR-Recomp-Project",
+  "version": "0.5.1.1",
+  "packages": {
+    "windows-x64": [
+      {
+        "repo": "anarqz/SPR-Recomp-Project",
+        "tag": "v0.5.1.1",
+        "name": "SPR-Setup-0.5.1.1+c2e3182-windows.zip",
+        "size": 132957092,
+        "sha256": "15e7688c613ac4d8cefb89925d5089d1668a4bbee65bc7e3cabf6ad5fa861efe",
+        "strip": "*/",
+        "avx2": false
+      }
+    ],
+    "linux-x64": [
+      {
+        "repo": "anarqz/SPR-Recomp-Project",
+        "tag": "v0.5.1.1",
+        "name": "SPR-Setup-0.5.1.1+c2e3182-x86_64.AppImage",
+        "size": 218929656,
+        "sha256": "db7646698834a2bf39e117a1894b523329d2690325bbc5f23af537db18af8b3d",
+        "strip": "",
+        "avx2": false
+      }
+    ]
+  },
   "version_file": "VERSION",
   "protocol": "recomplauncher",
   "proof": [
     "installer/__init__.py"
   ],
   "disk_bytes": 19327352832,
+  "memory_bytes": 10737418240,
   "setup_minutes": 30,
   "mod": {
     "id": "raidersmp",
