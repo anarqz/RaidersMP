@@ -1,0 +1,178 @@
+{
+  "format": 1,
+  "name": "Splatoon Raiders",
+  "short_name": "Raiders",
+  "about": "Online rooms and public matchmaking for the PC recompilation, with Infinity accounts, gamertags and friends. Still being made.",
+  "stage": "beta",
+  "channel": "fork",
+  "known_repos": [
+    "Elie-0066/SPR-Recomp-Project"
+  ],
+  "repo": "anarqz/SPR-Recomp-Project",
+  "version_file": "VERSION",
+  "protocol": "recomplauncher",
+  "proof": [
+    "installer/__init__.py"
+  ],
+  "disk_bytes": 19327352832,
+  "setup_minutes": 30,
+  "mod": {
+    "id": "raidersmp",
+    "name": "RaidersMP",
+    "mods_dir": "{install}/game/mods",
+    "launch_args": [
+      "--mod",
+      "raidersmp"
+    ],
+    "needs_rebuild": false,
+    "online": {
+      "settings": "{install}/game/profile/mod-settings/raidersmp.ini",
+      "server_key": "seat"
+    },
+    "repo": "anarqz/RaidersMP"
+  },
+  "mods": {
+    "markers": [
+      "plugin"
+    ],
+    "list": {
+      "file": "{install}/game/dkb.ini",
+      "section": "",
+      "key": "PLUGINS"
+    }
+  },
+  "recomp": {
+    "$schema": "https://recomplauncher.com/schema/recomplauncher.json",
+    "format": 1,
+    "name": "SPR Recomp",
+    "repo": "anarqz/SPR-Recomp-Project",
+    "game": {
+      "kind": "iso",
+      "label": "Your dump of Splatoon Raiders update 65536, as a .nup file. Other versions build but are experimental."
+    },
+    "prepare": {
+      "program": [
+        "python/python.exe",
+        "python/bin/python3"
+      ],
+      "args": [
+        "-m",
+        "installer",
+        "--game",
+        "raiders",
+        "--nup",
+        "{game}",
+        "--dest",
+        "{install}/game",
+        "--no-update-check"
+      ],
+      "env": {
+        "PYTHONDONTWRITEBYTECODE": "1"
+      },
+      "label": "Compiling the game on your PC (about 30 minutes)",
+      "timeout": 7200,
+      "done": [
+        "{install}/game/spr-install.json"
+      ]
+    },
+    "start": {
+      "program": [
+        "game/spr-recomp.exe",
+        "game/spr-recomp"
+      ],
+      "args": [
+        "--boot"
+      ]
+    },
+    "saves": [
+      "{install}/game/profile"
+    ],
+    "config": [
+      {
+        "id": "main",
+        "format": "ini",
+        "file": [
+          {
+            "path": "{install}/game/dkb.ini"
+          }
+        ]
+      }
+    ],
+    "folders": {
+      "logs": [
+        {
+          "path": "{install}/game/logs"
+        }
+      ]
+    },
+    "settings": [
+      {
+        "id": "window",
+        "label": "Window",
+        "help": "Windowed uses a normal window. Borderless fills the screen with the desktop's own mode. Fullscreen takes the display's mode.",
+        "choices": [
+          {
+            "label": "Windowed",
+            "set": {
+              "window_mode": "windowed"
+            }
+          },
+          {
+            "label": "Borderless",
+            "set": {
+              "window_mode": "borderless"
+            }
+          },
+          {
+            "label": "Fullscreen",
+            "set": {
+              "window_mode": "fullscreen"
+            }
+          }
+        ],
+        "defaults": {
+          "window_mode": "windowed"
+        }
+      },
+      {
+        "id": "pad_layout",
+        "label": "Button layout",
+        "help": "Which controller button is A. Automatic picks the layout for your pad.",
+        "choices": [
+          {
+            "label": "Automatic",
+            "set": {
+              "pad_layout": "auto"
+            }
+          },
+          {
+            "label": "Nintendo layout",
+            "set": {
+              "pad_layout": "nintendo"
+            }
+          },
+          {
+            "label": "Xbox layout",
+            "set": {
+              "pad_layout": "xbox"
+            }
+          }
+        ],
+        "defaults": {
+          "pad_layout": "auto"
+        }
+      }
+    ],
+    "requires": [
+      "start",
+      "setup",
+      "settings.ini",
+      "settings.choices"
+    ]
+  },
+  "texts": {
+    "name": "infinity-texts.json",
+    "size": 17578,
+    "sha256": "877cc789fbb40a127905fc0eb8d31c36e8b7ad9399fcd8200b0bc1ff149be6c0"
+  }
+}

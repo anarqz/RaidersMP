@@ -1,0 +1,20 @@
+[package]
+name = "raidersmp-server"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[[bin]]
+# The RaidersMP server: `server` (Linux), `server.exe` (Windows).
+name = "server"
+path = "src/main.rs"
+
+[dependencies]
+raidersmp-rules = { path = "../rules" }
+npln-server.workspace = true
+seat.workspace = true
+tokio.workspace = true
+
+[dev-dependencies]
+lobby.workspace = true
+product.workspace = true

@@ -1,0 +1,27 @@
+# The RaidersMP server (`server seat` + `server lobby`), built from this checkout (with npln/: git submodule update --init).
+# Used by compose.yaml at the repo root.
+
+FROM rust:1-bookworm AS build
+WORKDIR /src
+COPY rust/ rust/
+COPY npln/rust/ npln/rust/
+RUN --mount=type=cache,id=raidersmp-cargo-registry,target=/usr/local/cargo/registry \
+    --mount=type=cache,id=raidersmp-cargo-target,target=/src/rust/target \
+    cargo build --release --locked --manifest-path rust/Cargo.toml -p raidersmp-server \
+ && cp rust/target/release/server /usr/local/bin/server
+
+FROM debian:bookworm-slim
+RUN apt-get update \
+ && apt-get install -y --no-install-recommends ca-certificates tini \
+ && rm -rf /var/lib/apt/lists/* \
+ && groupadd --system --gid 10001 raidersmp \
+ && useradd --system --uid 10001 --gid 10001 --home-dir /data raidersmp \
+ && install -d -o raidersmp -g raidersmp /data
+COPY --from=build /usr/local/bin/server /usr/local/bin/server
+COPY --chmod=755 deploy/docker/entrypoint.sh /usr/local/bin/raidersmp-entrypoint
+WORKDIR /data
+VOLUME /data
+# First start creates keys, certificate, config and registry in /data; settings come from RAIDERSMP_* (.env.example).
+# Persistent custom TOML overrides live in /data/server.local.toml and are merged into server.toml on every start.
+ENV RAIDERSMP_DATA=/data
+ENTRYPOINT ["tini", "-g", "--", "raidersmp-entrypoint"]

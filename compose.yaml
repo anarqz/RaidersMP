@@ -1,0 +1,59 @@
+# Your own RaidersMP server: seats and the game lobby, in one container.
+#
+#   cp .env.example .env      # set RAIDERSMP_PUBLIC_IP
+#   docker compose up -d --build
+#
+# Persistent custom settings (e.g. [registry] reserved_names, [lobby] ban_enforce, [lobby.policy] join_at_start_secs)
+# go into server.local.toml inside the data volume; every start merges it into server.toml.
+# Needs a Linux host (host networking: the lobby must see players' real addresses).
+# On Windows or macOS, build rust/ and run `server host` instead (README.md).
+
+name: raidersmp
+
+services:
+  server:
+    build:
+      context: .
+      dockerfile: deploy/docker/Dockerfile
+    image: raidersmp-server:local
+    network_mode: host
+    restart: unless-stopped
+    volumes:
+      - raidersmp-data:/data
+    ulimits:
+      nofile: 65536
+    logging:
+      driver: json-file
+      options:
+        max-size: 10m
+        max-file: "3"
+    environment:
+      RAIDERSMP_PUBLIC_IP: ${RAIDERSMP_PUBLIC_IP:?set RAIDERSMP_PUBLIC_IP in .env}
+      RAIDERSMP_NAME: ${RAIDERSMP_NAME:-raidersmp}
+      RAIDERSMP_CAPACITY: ${RAIDERSMP_CAPACITY:-50}
+      RAIDERSMP_ANNOUNCE: ${RAIDERSMP_ANNOUNCE:-false}
+      RAIDERSMP_REGION: ${RAIDERSMP_REGION:-}
+      RAIDERSMP_BEHOLDER: ${RAIDERSMP_BEHOLDER:-}
+      RAIDERSMP_DOMAIN: ${RAIDERSMP_DOMAIN:-}
+      RAIDERSMP_ENDPOINT: ${RAIDERSMP_ENDPOINT:-}
+      RAIDERSMP_IDENTITY: ${RAIDERSMP_IDENTITY:-}
+      RAIDERSMP_SEAT_BIND: ${RAIDERSMP_SEAT_BIND:-}
+      RAIDERSMP_TURN_PORT: ${RAIDERSMP_TURN_PORT:-3478}
+
+  # Optional HTTPS for the seat API: `docker compose --profile https up -d` with RAIDERSMP_DOMAIN set.
+  https:
+    image: caddy:2
+    profiles: ["https"]
+    network_mode: host
+    restart: unless-stopped
+    environment:
+      RAIDERSMP_DOMAIN: ${RAIDERSMP_DOMAIN:-}
+    volumes:
+      - ./deploy/docker/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+    depends_on:
+      - server
+
+volumes:
+  raidersmp-data:
+  caddy-data:
