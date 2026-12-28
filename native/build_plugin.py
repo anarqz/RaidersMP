@@ -48,8 +48,8 @@ import parts  # noqa: E402
 
 MOD_ID = "raidersmp"
 GAME_ID = "raidersmp"          # at Infinity
-# The App ID of the mod's app on Infinity's site: no secret. Until the app is there, the game's id: it does for infinity-dev.
-APP_ID = GAME_ID
+# The App ID of the mod's app on Infinity's site: no secret. Its secret is only for official servers, never here.
+APP_ID = "app_raidersmp_36837e1fa3c4c3625e6f8513"
 MOD_NAME = "RaidersMP"
 MOD_REPO = "anarqz/RaidersMP"   # the updater's GitHub repo
 RUNTIME_NAME = "SPR-Recomp-Project"

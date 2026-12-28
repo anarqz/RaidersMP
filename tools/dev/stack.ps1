@@ -2,10 +2,14 @@
 # Copyright (C) 2026 the RaidersMP contributors. Part of RaidersMP: https://github.com/anarqz/RaidersMP
 # Built on NobodyPlaysLonelyNow by anarqz, https://github.com/InfinityMP/NobodyPlaysLonelyNow (AGPL-3.0-or-later + ADDITIONAL-TERMS.md)
 <#
-The local stack for the two-instance test, on this PC only: an Identity Provider, Beholder and the RaidersMP server.
+The local stack for the two-instance test: an Identity Provider, Beholder and the RaidersMP server.
 
-    tools/dev/stack.ps1 -Beholder <beholder checkout>
+    tools/dev/stack.ps1 -Beholder <beholder checkout> [-Lan <this PC's name>.local -LanIp <its LAN address>]
     tools/dev/stack.ps1 -Stop
+
+Without -Lan everything is on this PC only. With it the services listen on every interface and players are told the
+PC's mDNS name, which another device of the network resolves by itself and the mod core counts as the home network, so
+plain http:// is accepted there too: a game on a Steam Deck plays against a game on this PC.
 
 It runs the debug builds that are there (`cargo build` in rust/, and in the beholder checkout), and makes none.
 Beholder lists only DNS names or public addresses. raidersmp.localhost is one, needs no hosts entry (every *.localhost is
@@ -22,6 +26,8 @@ Everything lives in scratch/dev/. -Stop ends exactly the processes this script s
 #>
 param(
     [string]$Beholder = "",
+    [string]$Lan = "",
+    [string]$LanIp = "",
     [switch]$Stop
 )
 $ErrorActionPreference = "Stop"
@@ -41,6 +47,11 @@ if ($Stop) {
 }
 if (-not $Beholder) { throw "-Beholder <path to a beholder checkout> is required" }
 if (Test-Path $Pids) { throw "a stack is already running (tools/dev/stack.ps1 -Stop first)" }
+if ([bool]$Lan -ne [bool]$LanIp) { throw "-Lan and -LanIp go together" }
+if ($Lan -and $Lan -notmatch '^[A-Za-z0-9-]+\.local$') { throw "-Lan is this PC's mDNS name, such as mypc.local" }
+$Bind = if ($Lan) { "0.0.0.0" } else { "127.0.0.1" }
+$Name = if ($Lan) { $Lan.ToLowerInvariant() } else { "raidersmp.localhost" }
+$PublicIp = if ($Lan) { $LanIp } else { "127.0.0.1" }
 
 New-Item -ItemType Directory -Force (Join-Path $Dev "keys"), (Join-Path $Dev "logs") | Out-Null
 Push-Location $Dev   # popped at the end, also on failure
@@ -80,8 +91,8 @@ if (-not (Test-Path $key)) { (& $Server keygen id1)[1] | Set-Content -NoNewline 
 @"
 [identity]
 name = "Infinity (dev)"
-bind = "127.0.0.1:7999"
-public_url = "http://raidersmp.localhost:7999"
+bind = "${Bind}:7999"
+public_url = "http://${Name}:7999"
 
 [token]
 kid = "id1"
@@ -112,7 +123,7 @@ max_capacity = 100000
 [game.meta]
 queued = "int"
 "@ | Set-Content $games
-Start-Logged "beholder" $BeholderExe @() @{ BEHOLDER_BIND = "127.0.0.1:7100"; BEHOLDER_GAMES = $games }
+Start-Logged "beholder" $BeholderExe @() @{ BEHOLDER_BIND = "${Bind}:7100"; BEHOLDER_GAMES = $games }
 
 Start-Sleep -Seconds 2
 # The game's server. `server host` refuses to list a non-public address, so: `host --init-only` makes the keys, the
@@ -120,10 +131,10 @@ Start-Sleep -Seconds 2
 # and the Identity Provider reached at 127.0.0.1 (internal_url) while players are told raidersmp.localhost (url). Then the
 # seat server and the lobby run as two processes, which is what `host` runs in one.
 $data = Join-Path $Dev "server"
-& $Server host --public-ip 127.0.0.1 --name "RaidersMP dev" --seat-bind 127.0.0.1:7000 `
-    --identity http://raidersmp.localhost:7999 --endpoint http://raidersmp.localhost:7000 --data $data --init-only | Out-Null
+& $Server host --public-ip $PublicIp --name "RaidersMP dev" --seat-bind "${Bind}:7000" `
+    --identity "http://${Name}:7999" --endpoint "http://${Name}:7000" --data $data --init-only | Out-Null
 if ($LASTEXITCODE) { throw "server host --init-only failed" }
-$toml = (Get-Content (Join-Path $data "server.toml") -Raw).Replace('"0.0.0.0', '"127.0.0.1')
+$toml = (Get-Content (Join-Path $data "server.toml") -Raw).Replace('"0.0.0.0', "`"$Bind")
 $toml = [regex]::Replace($toml, '(?m)^\[identity\]\s*$', "[identity]`ninternal_url = `"http://127.0.0.1:7999`"")
 $toml += "beholder_url = `"http://127.0.0.1:7100`"`n"   # [announce] is the file's last table
 Set-Content (Join-Path $data "dev.toml") $toml
