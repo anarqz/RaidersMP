@@ -550,8 +550,9 @@ dependencies = [
 [[package]]
 name = "gateway"
 version = "0.1.0"
-source = "git+https://github.com/anarqz/npln-protocol?rev=6a7b0948b82195077e0d5eaca018f10bed2da68a#6a7b0948b82195077e0d5eaca018f10bed2da68a"
+source = "git+https://github.com/anarqz/npln-protocol?rev=2674468371b6d645fbe7114737faeef50579f888#2674468371b6d645fbe7114737faeef50579f888"
 dependencies = [
+ "base64 0.22.1",
  "bytes",
  "crc32fast",
  "h2",
@@ -971,7 +972,7 @@ dependencies = [
 [[package]]
 name = "infinity"
 version = "0.1.0"
-source = "git+https://github.com/InfinityMP/infinity-sdk?rev=010776530639cff92054ad651bb4f305c12b19a4#010776530639cff92054ad651bb4f305c12b19a4"
+source = "git+https://github.com/InfinityMP/infinity-sdk?rev=6205cf753b51c71ddde233211afa53c8fe72b218#6205cf753b51c71ddde233211afa53c8fe72b218"
 dependencies = [
  "argon2",
  "base64 0.22.1",
@@ -1061,7 +1062,7 @@ checksum = "47d9d19d1d6efa0109d2f65ff4c85cddd50bd572e5a00127ab10987290bcefae"
 [[package]]
 name = "lobby"
 version = "0.1.0"
-source = "git+https://github.com/anarqz/npln-protocol?rev=6a7b0948b82195077e0d5eaca018f10bed2da68a#6a7b0948b82195077e0d5eaca018f10bed2da68a"
+source = "git+https://github.com/anarqz/npln-protocol?rev=2674468371b6d645fbe7114737faeef50579f888#2674468371b6d645fbe7114737faeef50579f888"
 dependencies = [
  "base64 0.22.1",
  "hmac",
@@ -1169,7 +1170,7 @@ dependencies = [
 [[package]]
 name = "nex"
 version = "0.2.0"
-source = "git+https://github.com/anarqz/nex-protocol?rev=c73e8d70dd138685a1761dc30dc9bba6a10947ed#c73e8d70dd138685a1761dc30dc9bba6a10947ed"
+source = "git+https://github.com/anarqz/nex-protocol?rev=7e207a0844f84e1764db5b32651257f8b10ddfcc#7e207a0844f84e1764db5b32651257f8b10ddfcc"
 dependencies = [
  "base64 0.22.1",
  "hmac",
@@ -1186,7 +1187,7 @@ dependencies = [
 [[package]]
 name = "npln"
 version = "0.2.0"
-source = "git+https://github.com/anarqz/npln-protocol?rev=6a7b0948b82195077e0d5eaca018f10bed2da68a#6a7b0948b82195077e0d5eaca018f10bed2da68a"
+source = "git+https://github.com/anarqz/npln-protocol?rev=2674468371b6d645fbe7114737faeef50579f888#2674468371b6d645fbe7114737faeef50579f888"
 dependencies = [
  "gateway",
  "lobby",
@@ -1423,7 +1424,7 @@ dependencies = [
 [[package]]
 name = "product"
 version = "0.2.0"
-source = "git+https://github.com/anarqz/npln-protocol?rev=6a7b0948b82195077e0d5eaca018f10bed2da68a#6a7b0948b82195077e0d5eaca018f10bed2da68a"
+source = "git+https://github.com/anarqz/npln-protocol?rev=2674468371b6d645fbe7114737faeef50579f888#2674468371b6d645fbe7114737faeef50579f888"
 
 [[package]]
 name = "pxfm"
@@ -2063,7 +2064,7 @@ dependencies = [
 [[package]]
 name = "ticket"
 version = "0.1.0"
-source = "git+https://github.com/anarqz/npln-protocol?rev=6a7b0948b82195077e0d5eaca018f10bed2da68a#6a7b0948b82195077e0d5eaca018f10bed2da68a"
+source = "git+https://github.com/anarqz/npln-protocol?rev=2674468371b6d645fbe7114737faeef50579f888#2674468371b6d645fbe7114737faeef50579f888"
 dependencies = [
  "base64 0.22.1",
  "ed25519-dalek",

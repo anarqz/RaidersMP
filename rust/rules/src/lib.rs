@@ -58,6 +58,12 @@ impl GameRules for Rules {
         meta.get("cp") != Some(&Value::Bool(false))
     }
 
+    /// The crew's room goes on under the member who stays when its host leaves, and that one opens it to recruits again
+    /// ("Start accepting recruits again"): the room then takes players by its `cp`, as before.
+    fn room_outlives_host(&self, _mode: &str) -> bool {
+        true
+    }
+
     fn lobby_kind(&self, mode: &str) -> &'static str {
         if config(mode) == RESCUE { "rescue" } else { "crew" }
     }

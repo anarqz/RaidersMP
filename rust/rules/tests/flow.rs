@@ -49,6 +49,26 @@ fn a_search_finds_open_rooms_of_the_same_version() {
     join_room(&w, &bea, &room).unwrap();
 }
 
+/// The crew's room goes on under the member who stays: once the new host opens it to recruits again, as the game
+/// writes it, a player joins (2026-12-28: the Steam Deck's reopened room refused everyone, "not taking players now").
+#[test]
+fn a_room_takes_recruits_again_after_its_host_left() {
+    let w = world(Policy::default());
+    let mut ann = sign_in(&w, &dev_ticket("Ann"));
+    let (room, _) = create_room_with(&w, &ann, ROOM, &of_version(1));
+    join_session(&w, &mut ann);
+    let mut bea = sign_in(&w, &dev_ticket("Bea"));
+    join_room(&w, &bea, &room).unwrap();
+    join_session(&w, &mut bea);
+    // Ann, who made the room and hosts it, leaves.
+    w.core.connection_closed(ann.gs_conn);
+    w.core.connection_closed(ann.conn);
+    w.advance(6.0);
+    let reopened = Fields::new().with("ebf", Value::Bool(false)).with("ip", Value::Bool(true)).with("cp", Value::Bool(true));
+    write(&w, &bea, "docs/__gs/m", reopened, None);
+    join_room(&w, &sign_in(&w, &dev_ticket("Cleo")), &room).expect("a recruit joins the reopened room");
+}
+
 #[test]
 fn a_crew_takes_no_fifth() {
     let w = world(Policy::default());
