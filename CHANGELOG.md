@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.1
+
+- The launcher asks for your .nup file when it sets the game up, and hands it to the setup. In 0.1.0 it offered a folder
+  and the setup stopped at once.
+
 ## 0.1.0
 
 - First version: Splatoon Raiders online with friends on community servers, with an Infinity account or an account of
