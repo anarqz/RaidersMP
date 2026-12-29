@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.1.5
+
+- If your Splatoon Raiders base game and update 65536 are two separate .nup files, the launcher (0.4.4 or later) joins
+  them into the single .nup the setup needs. It deletes the separate files only once the joined one checks out byte
+  for byte. With older launchers, give the joined .nup yourself, as before.
+- Only update 65536 is verified. Given another update, the launcher uses the newest one you have: it builds, but it's
+  experimental.
+
 ## 0.1.4
 
 - Your friends can see what you're doing: "In a crew room (2/4)" while you wait in one, "In a raid" while a raid is
