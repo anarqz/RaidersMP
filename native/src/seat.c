@@ -306,8 +306,9 @@ static void seat_thread(void *arg) {
         //   (a detail stays until the mod clears it);
         // - call "rescue" once when this player calls for help, "crew" once when they open a crew room: only on what the
         //   player does on purpose, never on entering a place.
-        // The poll's room (v.room) names only the lobby and its members today. The seat server has to add the room's kind,
-        // state and capacity, and whether this player is the one calling for help.
+        // The poll's room (v.room, JSON) has what that takes, from a server with NobodyPlaysLonelyNow 4552983 or later:
+        // "kind" ("crew" or "rescue"), "state" ("waiting", "playing" or "choosing"), "capacity", the members' "ussids",
+        // and "role": "caller" for the player who called for help. A room from an older server has only the ids.
         sleep_unless_stopped(v.next_poll_ms > 0 ? (uint32_t)v.next_poll_ms : 10000);
     }
     char base[256], sid[80], skey[160];

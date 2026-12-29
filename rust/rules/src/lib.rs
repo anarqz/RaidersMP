@@ -79,6 +79,12 @@ impl GameRules for Rules {
         self.lobby_kind(mode)
     }
 
+    /// Who called for help (`is_rescued_player` 1 in a call's search) is its `caller`: their own mod tells friends of the
+    /// call, the helpers' does not.
+    fn member_role(&self, mode: &str, player: &Fields) -> Option<&'static str> {
+        (config(mode) == RESCUE && player.get("is_rescued_player") == Some(&Value::Int(1))).then_some("caller")
+    }
+
     /// The public status counts a crew's room by whether it takes recruits now (its `cp`), so that a site tells players
     /// only of rooms they can join: `crew` or `crew-closed`. A call for help, which anybody may answer, is `rescue`.
     fn counted_as(&self, mode: &str, room: Option<(&Fields, bool)>) -> String {

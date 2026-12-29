@@ -96,6 +96,28 @@ fn the_status_counts_rooms_by_whether_anybody_can_join() {
     assert_eq!(counted(&w), [("crew".to_string(), 1), ("rescue".to_string(), 1)]);
 }
 
+/// Each seat's own room says what kind of lobby it is, its state and capacity, and who in a call for help is the one
+/// calling, so that player's mod (and only theirs) tells friends of the call.
+#[test]
+fn a_seat_s_room_says_its_kind_and_who_called_for_help() {
+    let w = world(Policy { min_start: 2, gather_secs: 0.0, ..Policy::default() });
+    let mut ann = sign_in(&w, &seat_ticket("Ann", "s-ann"));
+    let mut bea = sign_in(&w, &seat_ticket("Bea", "s-bea"));
+    call_for_help(&w, &mut ann, true);
+    call_for_help(&w, &mut bea, false);
+    w.advance(1.0);
+    let rooms = w.core.seat_rooms();
+    let (caller, helper) = (&rooms["s-ann"], &rooms["s-bea"]);
+    assert_eq!((caller.kind, caller.capacity, caller.role, caller.ussids.len()), ("rescue", 4, Some("caller"), 2));
+    assert_eq!((helper.kind, helper.role, &helper.lobby), ("rescue", None, &caller.lobby));
+
+    let mut cleo = sign_in(&w, &seat_ticket("Cleo", "s-cleo"));
+    create_room_with(&w, &cleo, ROOM, &of_version(1));
+    join_session(&w, &mut cleo);
+    let crew = &w.core.seat_rooms()["s-cleo"];
+    assert_eq!((crew.kind, crew.capacity, crew.role, crew.ussids.len()), ("crew", 4, None, 1));
+}
+
 fn call_for_help(w: &World, p: &mut Player, calls: bool) {
     let attributes = of_version(1).with("is_rescued_player", Value::Int(calls as i64));
     let player = Msg::new().bytes(1, "tenants/current/users/current").msg(2, &attributes.encode());
