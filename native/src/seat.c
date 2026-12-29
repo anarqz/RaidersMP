@@ -300,15 +300,7 @@ static void seat_thread(void *arg) {
             set_state(SEAT_WAITING);
             mod_log("seat: queued (%d of %d seats)", v.position, v.seats_total);
         }
-        // Where friends will learn what the player does, once Infinity's SDK has infinity_activity_detail and
-        // infinity_call_friends (texts activity.* and notice.* in infinity-texts.json). From the room this poll names:
-        // - detail "crew" with members and of while in a crew room, "raid" while its raid is on, cleared outside a room
-        //   (a detail stays until the mod clears it);
-        // - call "rescue" once when this player calls for help, "crew" once when they open a crew room: only on what the
-        //   player does on purpose, never on entering a place.
-        // The poll's room (v.room, JSON) has what that takes, from a server with NobodyPlaysLonelyNow 4552983 or later:
-        // "kind" ("crew" or "rescue"), "state" ("waiting", "playing" or "choosing"), "capacity", the members' "ussids",
-        // and "role": "caller" for the player who called for help. A room from an older server has only the ids.
+        if (infinity) tell_room(v.room);   // what friends read the player does, and their calls (tell.c)
         sleep_unless_stopped(v.next_poll_ms > 0 ? (uint32_t)v.next_poll_ms : 10000);
     }
     char base[256], sid[80], skey[160];
@@ -316,6 +308,7 @@ static void seat_thread(void *arg) {
         seatapi_leave(base, sid, skey);
         memset(skey, 0, sizeof skey);
     }
+    tell_nothing();
     net_playing_on(NULL);
 }
 

@@ -72,6 +72,7 @@ SOURCES = [
     "hostmap.c",
     "fiber.c",
     "seat.c",
+    "tell.c",
     "netsock.c",
     "online.c",
     "game.c",

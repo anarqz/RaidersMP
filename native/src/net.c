@@ -171,6 +171,31 @@ void net_playing_on(const char *server) {
     net_release();
 }
 
+// The SDK's numbers from the mod's: each needs its size.
+static uint32_t numbers_of(const NetNumber *in, uint32_t count, InfinityNumber *out) {
+    if (count > NET_NUMBERS) count = NET_NUMBERS;
+    for (uint32_t i = 0; i < count; i++) out[i] = (InfinityNumber){.size = sizeof out[i], .value = in[i].value, .name = in[i].name};
+    return count;
+}
+
+int net_activity_detail(const char *key, const NetNumber *numbers, uint32_t count) {
+    Infinity *inf = net_hold();
+    if (!inf) return INFINITY_E_SIGNED_OUT;
+    InfinityNumber n[NET_NUMBERS];
+    int r = infinity_activity_detail(inf, key, n, key ? numbers_of(numbers, count, n) : 0);
+    net_release();
+    return r;
+}
+
+int net_call_friends(const char *key, const NetNumber *numbers, uint32_t count) {
+    Infinity *inf = net_hold();
+    if (!inf) return INFINITY_E_SIGNED_OUT;
+    InfinityNumber n[NET_NUMBERS];
+    int r = infinity_call_friends(inf, key, n, numbers_of(numbers, count, n));
+    net_release();
+    return r;
+}
+
 void net_friends_wanted(const char *names) {
     Infinity *inf = net_hold();
     if (!inf) return;

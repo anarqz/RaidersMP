@@ -25,6 +25,20 @@ int net_player(char *name, size_t cap);
 int net_pass(const char *server, char *out, size_t cap, const atomic_int *stop, char *why, size_t why_cap);
 void net_playing_on(const char *server);   // friends see it and can follow; NULL: nowhere
 void net_friends_wanted(const char *names);   // asks each of these to be friends: "Ann, Bob"
+// What friends read the player does (activity.<key> of infinity-texts.json, key NULL: nothing), and a call to all friends
+// to where the player is (notice.<key>), as infinity_activity_detail and infinity_call_friends take them. tell.c's.
+typedef struct NetNumber {
+    uint32_t value;                     // 0 to 9999
+    const char *name;                   // "members" for {members}
+} NetNumber;
+enum { NET_NUMBERS = 4 };
+int net_activity_detail(const char *key, const NetNumber *numbers, uint32_t count);
+int net_call_friends(const char *key, const NetNumber *numbers, uint32_t count);
+
+// ---- tell.c: the room each seat poll names (its JSON, "" for none) into what friends read and the calls to them. Only
+// for a seat on a server that takes Infinity's accounts.
+void tell_room(const char *room);
+void tell_nothing(void);                // the seat ended: friends read nothing more of it
 
 // One worker for what waits on the network. arg is freed after the job (malloc's, or NULL). 0: not taken.
 int net_post(void (*job)(void *arg), void *arg);
