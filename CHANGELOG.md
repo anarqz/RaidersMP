@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.1.4
+
+- Your friends can see what you're doing: "In a crew room (2/4)" while you wait in one, "In a raid" while a raid is
+  on, and nothing outside a room.
+- When you call for help in a raid, your friends get an invitation saying so, once. They get one when you open a
+  crew room too, while you're still alone in it. Joining somebody else's room or answering a call doesn't notify
+  anyone.
+- This needs an Infinity sign-in and a server that takes Infinity accounts, such as the official one. Friends see it
+  once their launcher can show it; until then they only see that you're playing.
+- Uses the newest Infinity SDK.
+
 ## 0.1.3
 
 - The server's public status counts rooms by whether anybody can join them: `crew` for a crew room taking recruits,
