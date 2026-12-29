@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.1.7
+
+- Uses SPR Recomp 0.5.1.4. While the game is built, the launcher's bar moves through every step: it counts the files
+  compiled and the shaders prepared. Before this it stayed still for the whole build of about 25 minutes. This works
+  in current launchers too.
+- If the build fails, the launcher can show what went wrong in words, not only a code.
+
 ## 0.1.6
 
 - Uses SPR Recomp 0.5.1.3. The launcher puts the mod in place before it builds the game, and SPR Recomp 0.5.1.2's
