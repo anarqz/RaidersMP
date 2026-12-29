@@ -67,6 +67,15 @@
       "key": "PLUGINS"
     }
   },
+  "nup_copy": {
+    "title_id": "0400380020056000",
+    "inputs": {
+      "game": [
+        0,
+        65536
+      ]
+    }
+  },
   "recomp": {
     "$schema": "https://recomplauncher.com/schema/recomplauncher.json",
     "format": 1,
