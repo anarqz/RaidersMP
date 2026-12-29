@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.1.3
+
+- The server's public status counts rooms by whether anybody can join them: `crew` for a crew room taking recruits,
+  `crew-closed` for one that isn't, and `rescue` for a call for help. The Infinity site can then tell players when a
+  room they can join opens. Before this, the status counted none.
+- Each player's own room tells their mod what kind of room it is, whether a raid is on, how many are in it, and
+  whether they are the one who called for help. It's the groundwork for showing friends what you're doing.
+- The texts for that, in every language, plus English. Nothing shows them yet.
+
 ## 0.1.2
 
 - Uses SPR Recomp 0.5.1.2. 0.1.1 still asked for a folder: once the recomp was unpacked, the launcher followed the
