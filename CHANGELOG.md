@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.2
+
+- Uses SPR Recomp 0.5.1.2. 0.1.1 still asked for a folder: once the recomp was unpacked, the launcher followed the
+  recomp's own recomplauncher.json, which kept the old form. 0.5.1.2's asks for the .nup file too.
+
 ## 0.1.1
 
 - The launcher asks for your .nup file when it sets the game up, and hands it to the setup. In 0.1.0 it offered a folder
