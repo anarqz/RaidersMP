@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.6
+
+- Uses SPR Recomp 0.5.1.3. The launcher puts the mod in place before it builds the game, and SPR Recomp 0.5.1.2's
+  setup took the mod's folder for somebody else's files. It stopped at once with "the setup ended with code 1". If
+  your setup stopped like that, choose Set up again: nothing needs deleting.
+
 ## 0.1.5
 
 - If your Splatoon Raiders base game and update 65536 are two separate .nup files, the launcher (0.4.4 or later) joins
