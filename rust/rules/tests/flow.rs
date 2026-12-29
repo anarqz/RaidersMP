@@ -70,6 +70,32 @@ fn a_room_takes_recruits_again_after_its_host_left() {
     join_room(&w, &sign_in(&w, &dev_ticket("Cleo")), &room).expect("a recruit joins the reopened room");
 }
 
+fn counted(w: &World) -> Vec<(String, usize)> {
+    w.core.counted().into_iter().collect()
+}
+
+/// The public status counts a crew's room under `crew` while it takes recruits and `crew-closed` while it does not, as
+/// the game writes its `cp`, and a call for help under `rescue`: a site tells players only of the ones they can join.
+#[test]
+fn the_status_counts_rooms_by_whether_anybody_can_join() {
+    let w = world(Policy { min_start: 2, gather_secs: 0.0, ..Policy::default() });
+    let mut ann = sign_in(&w, &dev_ticket("Ann"));
+    create_room_with(&w, &ann, ROOM, &of_version(1));
+    join_session(&w, &mut ann);
+    assert_eq!(counted(&w), [("crew".to_string(), 1)]);
+    let cp = |open: bool| Fields::new().with("ebf", Value::Bool(false)).with("ip", Value::Bool(true)).with("cp", Value::Bool(open));
+    write(&w, &ann, "docs/__gs/m", cp(false), None);
+    assert_eq!(counted(&w), [("crew-closed".to_string(), 1)], "a raid began, or the host stopped taking recruits");
+    write(&w, &ann, "docs/__gs/m", cp(true), None);
+    assert_eq!(counted(&w), [("crew".to_string(), 1)]);
+
+    let (mut bea, mut cleo) = (sign_in(&w, &dev_ticket("Bea")), sign_in(&w, &dev_ticket("Cleo")));
+    call_for_help(&w, &mut bea, true);
+    call_for_help(&w, &mut cleo, false);
+    w.advance(1.0);
+    assert_eq!(counted(&w), [("crew".to_string(), 1), ("rescue".to_string(), 1)]);
+}
+
 fn call_for_help(w: &World, p: &mut Player, calls: bool) {
     let attributes = of_version(1).with("is_rescued_player", Value::Int(calls as i64));
     let player = Msg::new().bytes(1, "tenants/current/users/current").msg(2, &attributes.encode());

@@ -79,6 +79,16 @@ impl GameRules for Rules {
         self.lobby_kind(mode)
     }
 
+    /// The public status counts a crew's room by whether it takes recruits now (its `cp`), so that a site tells players
+    /// only of rooms they can join: `crew` or `crew-closed`. A call for help, which anybody may answer, is `rescue`.
+    fn counted_as(&self, mode: &str, room: Option<(&Fields, bool)>) -> String {
+        match (self.lobby_kind(mode), room) {
+            ("crew", Some((_, false))) => "crew-closed",
+            (kind, _) => kind,
+        }
+        .to_string()
+    }
+
     // The game's flow is still being learned.
     fn traces_documents(&self, _mode: &str) -> bool {
         true
